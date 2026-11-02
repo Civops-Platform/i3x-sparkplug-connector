@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.msg rect { fill: var(--slate-2); stroke: var(--edge); }
+.msg text { font-family: "IBM Plex Mono"; font-size: 19px; fill: var(--ink); }
+.msg .k { fill: var(--blue-soft); font-weight: 600; }
+.msg .s { fill: var(--dim); }
+.card rect.bg { fill: #131e33; stroke: var(--edge); }
+.card text { font-family: "IBM Plex Mono"; }
+</style></head>
+<body>
+<div class="left">
+  <img class="logo" src="logo-dark.svg" alt="CivOps">
+  <div class="kicker">OPEN SOURCE · i3X CONNECTOR</div>
+  <h1>Sparkplug B<br><span>→ i3X</span></h1>
+  <div class="tag">Edge-node metrics as i3X values, with quality that tells the truth when a message goes missing.</div>
+  <div class="chips">
+    <span class="chip on">Sparkplug 3.0</span>
+    <span class="chip">Birth · Death · seq</span>
+    <span class="chip">Listen-only by default</span>
+    <span class="chip">MIT</span>
+  </div>
+</div>
+<svg class="art" viewBox="0 0 820 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2563eb" stop-opacity=".45"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+    <linearGradient id="flow" x1="0" x2="1"><stop offset="0%" stop-color="#93c5fd" stop-opacity=".2"/><stop offset="100%" stop-color="#93c5fd" stop-opacity=".9"/></linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#93c5fd"/></marker>
+  </defs>
+  <circle cx="420" cy="400" r="330" fill="url(#glow)"/>
+
+  <!-- the edge node -->
+  <g transform="translate(30 70)">
+    <rect width="300" height="84" rx="14" fill="#172338" stroke="#3b82f6" stroke-width="2"/>
+    <text x="24" y="36" font-family="IBM Plex Sans" font-weight="600" font-size="24" fill="#f1f5f9">Edge node · Plant1</text>
+    <text x="24" y="64" font-family="IBM Plex Mono" font-size="17" fill="#a5b4c8">spBv1.0/Plant1/+/Edge1/…</text>
+  </g>
+  <path d="M180 154 L180 186" stroke="#93c5fd" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- the message tape -->
+  <g class="msg" transform="translate(30 196)">
+    <g><rect width="300" height="54" rx="10"/><text x="18" y="35"><tspan class="k">NBIRTH</tspan>  seq 0  <tspan class="s">bdSeq 8</tspan></text></g>
+    <g transform="translate(0 66)"><rect width="300" height="54" rx="10"/><text x="18" y="35"><tspan class="k">DBIRTH</tspan>  seq 1  <tspan class="s">Speed = #2</tspan></text></g>
+    <g transform="translate(0 132)"><rect width="300" height="54" rx="10"/><text x="18" y="35"><tspan class="k">DDATA</tspan>   seq 2  <tspan class="s">#2 → 412</tspan></text></g>
+    <g transform="translate(0 198)"><rect width="300" height="54" rx="10" style="fill:none;stroke:#f59e0b;stroke-dasharray:8 7;stroke-width:2"/><text x="18" y="35" style="fill:#f59e0b">seq 3  never arrived</text></g>
+    <g transform="translate(0 264)"><rect width="300" height="54" rx="10"/><text x="18" y="35"><tspan class="k">DDATA</tspan>   seq 4  <tspan class="s">#2 → 999</tspan></text></g>
+    <g transform="translate(0 330)"><rect width="300" height="54" rx="10"/><text x="18" y="35"><tspan class="k" style="fill:#ef4444">DDEATH</tspan>  seq 5</text></g>
+  </g>
+
+  <!-- the connector -->
+  <g stroke="url(#flow)" stroke-width="3" fill="none">
+    <path d="M336 300 C 380 300, 380 400, 420 400"/>
+    <path d="M336 420 C 370 420, 380 400, 420 400"/>
+    <path d="M336 550 C 380 550, 380 400, 420 400"/>
+  </g>
+  <g transform="translate(470 400)">
+    <polygon points="-52,0 -26,-45 26,-45 52,0 26,45 -26,45" fill="#172338" stroke="#3b82f6" stroke-width="5"/>
+    <text x="0" y="8" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#f1f5f9">i3X</text>
+  </g>
+  <g stroke="url(#flow)" stroke-width="3" fill="none">
+    <path d="M522 400 C 560 400, 560 210, 588 210" marker-end="url(#arr)"/>
+    <path d="M522 400 L 588 400" marker-end="url(#arr)"/>
+    <path d="M522 400 C 560 400, 560 590, 588 590" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- what a client reads -->
+  <g class="card" transform="translate(596 150)">
+    <rect class="bg" width="214" height="124" rx="14"/>
+    <text x="18" y="34" font-size="15" fill="#6b7d96">after seq 2</text>
+    <text x="18" y="76" font-size="34" font-weight="600" fill="#f1f5f9">412</text>
+    <rect x="18" y="90" width="78" height="24" rx="12" fill="#22c55e" fill-opacity=".18" stroke="#22c55e"/>
+    <text x="57" y="107" text-anchor="middle" font-size="14" fill="#22c55e">Good</text>
+  </g>
+  <g class="card" transform="translate(596 338)">
+    <rect class="bg" width="214" height="124" rx="14" style="stroke:#f59e0b"/>
+    <text x="18" y="34" font-size="15" fill="#6b7d96">after the gap</text>
+    <text x="18" y="76" font-size="34" font-weight="600" fill="#f1f5f9">412</text>
+    <rect x="18" y="90" width="110" height="24" rx="12" fill="#f59e0b" fill-opacity=".18" stroke="#f59e0b"/>
+    <text x="73" y="107" text-anchor="middle" font-size="14" fill="#f59e0b">Uncertain</text>
+  </g>
+  <g class="card" transform="translate(596 528)">
+    <rect class="bg" width="214" height="124" rx="14"/>
+    <text x="18" y="34" font-size="15" fill="#6b7d96">after DDEATH</text>
+    <text x="18" y="76" font-size="34" font-weight="600" fill="#6b7d96">null</text>
+    <rect x="18" y="90" width="64" height="24" rx="12" fill="#ef4444" fill-opacity=".18" stroke="#ef4444"/>
+    <text x="50" y="107" text-anchor="middle" font-size="14" fill="#ef4444">Bad</text>
+  </g>
+  <text x="703" y="700" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#a5b4c8">999 is never served</text>
+</svg>
+<div class="foot">CivOps · civops.io · MIT licensed · synthetic example data</div>
+</body></html>
